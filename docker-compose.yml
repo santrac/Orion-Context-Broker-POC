@@ -1,0 +1,40 @@
+version: "3.9"
+services:
+  # =============================
+  # MongoDB (requerido por Orion)
+  # =============================
+  mongo:
+    image: mongo:5.0
+    container_name: fiware-mongo
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+
+  # =============================
+  # FIWARE Orion Context Broker
+  # =============================
+  orion:
+    image: fiware/orion:3.10.1
+    container_name: fiware-orion
+    depends_on:
+      - mongo
+    ports:
+      - "1026:1026"
+    command: -dbhost mongo -logLevel DEBUG
+
+  # =============================
+  # Servicio de Notificacion (Flask)
+  # =============================
+  notify-service:
+    build: ./notify-service
+    container_name: notify-service
+    ports:
+      - "5000:5000"
+    environment: 
+      - PYTHONUNBUFFERED=1
+    volumes:
+      - ./notify-service:/app
+  
+volumes:
+   mongo_data:

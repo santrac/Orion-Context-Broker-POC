@@ -58,7 +58,7 @@ curl -iX POST 'http://localhost:1026/v2/subscriptions' -H 'Content-Type: applica
   },
   "notification": {
     "http": {
-      "url": "http://localhost:5000/notify"
+      "url": "http://notify-service:5000/notify"
     },
     "attrs": ["id", "position", "battery", "status"]
   },
@@ -66,7 +66,7 @@ curl -iX POST 'http://localhost:1026/v2/subscriptions' -H 'Content-Type: applica
 }'
 ```
 
-> Esto significa: *"Si cambia la posición o batería de cualquier dron, envíame un aviso a http://localhost:5000/notify"*.
+> Esto significa: *"Si cambia la posición o batería de cualquier dron, envíame un aviso a http://notify-service:5000/notify"*.
 
 4. Enviar nueva información de contexto para un dron y observar cómo actúa el servicio de notificación:
 

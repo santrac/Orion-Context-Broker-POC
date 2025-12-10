@@ -1,4 +1,4 @@
-# FIWARE Orion Demo con Servicio de Fusión
+# FIWARE Orion Demo con Servicio de Notificación
 
 Esta demo muestra cómo usar **FIWARE Orion Context Broker** para gestionar contexto en tiempo real, usando como ejemplo drones desplegados en un entorno táctico. Incluye un servicio en Python que envía notificaciones automáticas cuando cambia la posición o batería de los drones.
 
